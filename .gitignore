@@ -1,1 +1,4 @@
 /GameData.json
+build/
+dist/
+*.spec
