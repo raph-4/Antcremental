@@ -106,7 +106,6 @@ class ClickerGame(QMainWindow):
                 self.cps += (current_cps * 4)
             
             
-
             self.update_display()
 
         
@@ -144,11 +143,14 @@ class ClickerGame(QMainWindow):
                 self.cps = loaded_data["CPS"]
 
                 for button in self.buttons:
-                    button.price, button.level, button.cps = loaded_data[button.name]
+                    if button.name in loaded_data:
+                        button.price, button.level, button.cps = loaded_data[button.name]
             
         except FileNotFoundError:
             pass
-        
+
+    def closeEvent(self, event):
+        self.save_game()
         
 
 if __name__ =="__main__":
